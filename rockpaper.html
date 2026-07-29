@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        #result {
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        #choices {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        #score {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Rock, Paper, Scissors</h1>
+
+    <button onclick="play('rock')">Rock</button>
+    <button onclick="play('paper')">Paper</button>
+    <button onclick="play('scissors')">Scissors</button>
+
+    <p id="choices"></p>
+    <p id="result"></p>
+
+    <div id="score">
+        Wins: <span id="winCount">0</span> |
+        Losses: <span id="lossCount">0</span> |
+        Ties: <span id="tieCount">0</span>
+    </div>
+
+    <script>
+        let wins = 0;
+        let losses = 0;
+        let ties = 0;
+
+        const beats = {
+            rock: 'scissors',
+            paper: 'rock',
+            scissors: 'paper'
+        };
+
+        function play(userChoice) {
+            const options = ['rock', 'paper', 'scissors'];
+            const computerChoice = options[Math.floor(Math.random() * options.length)];
+
+            const result = getResult(userChoice, computerChoice);
+
+            document.getElementById('choices').textContent =
+                `You chose ${userChoice}, computer chose ${computerChoice}`;
+            document.getElementById('result').textContent = result;
+
+            updateScore(result);
+        }
+
+        function getResult(user, computer) {
+            if (user === computer) return "It's a tie!";
+            if (beats[user] === computer) return "You win!";
+            return "You lose!";
+        }
+
+        function updateScore(result) {
+            if (result === "You win!") wins++;
+            else if (result === "You lose!") losses++;
+            else ties++;
+
+            document.getElementById('winCount').textContent = wins;
+            document.getElementById('lossCount').textContent = losses;
+            document.getElementById('tieCount').textContent = ties;
+
+            loose();
+        }
+
+        function loose(){
+            if(losses === 3){
+             alert("You lost 3 times!");
+              open('https://youtu.be/Pl7V4KfX0sY?list=RDPl7V4KfX0sY', '_blank');
+
+            }
+        }
+
+        
+    </script>
+</body>
+</html>
